@@ -1,0 +1,171 @@
+CRUD com Node.js + Express + Knex + MySQL
+
+1. Inicializar o projeto Node.js
+
+npm init -y
+
+2. Instalar as dependências principais
+
+npm install express cors dotenv mysql2 knex
+
+3. Instalar o Nodemon
+
+npm install -D nodemon
+
+4. Corrigir o package.json
+
+Adicionar:
+
+"type": "module"
+
+Adicionar:
+
+"scripts": {
+  "dev": "nodemon server.js"
+}
+
+5. Criar arquivos na raiz
+
+server.js
+.gitignore
+.env
+
+6. Criar pasta public
+
+public/
+
+7. Criar o arquivo HTML principal
+
+public/index.html
+
+8. Criar estrutura de pastas
+
+mkdir src, src/controllers, src/routes, src/db, src/db/migrations, src/db/seeds
+
+Estrutura:
+
+src/
+    ├── controllers/
+    ├── routes/
+    └── db/
+        ├── migrations/
+        └── seeds/
+
+9. Criar os arquivos da aplicação
+
+src/app.js
+
+src/controllers/NomeController.js
+
+src/db/connection.js
+
+src/routes/nomeRoutes.js
+
+10. Criar o banco de dados no MySQL Workbench
+
+CREATE DATABASE nome_do_banco;
+USE nome_do_banco;
+
+11. Inicializar o Knex
+
+npx knex init
+
+Esse comando cria:
+
+knexfile.js
+
+12. Configurar o knexfile.js
+
+Definir:
+
+* client
+* host
+* user
+* password
+* database
+
+Configurar também os caminhos de:
+
+migrations
+seeds
+
+13. Criar uma migration
+
+npx knex migrate:make create_nome_da_tabela_table
+
+Exemplo:
+
+npx knex migrate:make create_atividades_table
+
+Esse comando cria um arquivo semelhante a:
+
+20260609143000_create_atividades_table.js
+
+dentro de:
+
+src/db/migrations/
+
+14. Editar a migration
+
+Definir:
+
+* nome da tabela
+* colunas
+* tipos
+* chaves
+* valores padrão
+
+15. Executar a migration
+
+npx knex migrate:latest
+
+Esse comando:
+
+* conecta no banco
+* cria as tabelas
+* cria knex_migrations
+* cria knex_migrations_lock
+
+16. Criar uma seed
+
+npx knex seed:make exemplo_atividades
+
+Esse comando cria:
+
+src/db/seeds/exemplo_atividades.js
+
+17. Editar a seed
+
+Inserir os registros iniciais da tabela.
+
+18. Executar a seed
+
+npx knex seed:run
+
+Esse comando popula as tabelas com os registros definidos.
+
+19. Iniciar o servidor
+
+npm run dev
+
+20. Abrir a aplicação
+
+http://localhost:3000
+
+Fluxo resumido
+
+npm init -y
+npm install express cors dotenv mysql2 knex
+npm install -D nodemon
+configurar package.json
+criar estrutura de pastas
+criar banco MySQL
+npx knex init
+configurar knexfile.js
+npx knex migrate:make create_tabela
+editar migration
+npx knex migrate:latest
+npx knex seed:make exemplo_tabela
+editar seed
+npx knex seed:run
+npm run dev
